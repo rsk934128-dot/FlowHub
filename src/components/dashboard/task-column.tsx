@@ -1,3 +1,5 @@
+'use client';
+
 import type { Task, TaskStatus } from '@/lib/mock-data';
 import { TaskCard } from './task-card';
 
@@ -8,18 +10,20 @@ type TaskColumnProps = {
 
 export function TaskColumn({ status, tasks }: TaskColumnProps) {
   return (
-    <div className="flex flex-col gap-4 rounded-lg bg-secondary/50 p-4">
+    <div className="flex h-full flex-col gap-4 rounded-lg bg-secondary/50 p-4">
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-foreground">{status}</h3>
-        <span className="text-sm font-medium text-muted-foreground bg-secondary rounded-full px-2 py-0.5">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-sm font-medium text-muted-foreground">
           {tasks.length}
         </span>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-1 flex-col gap-3">
         {tasks.length > 0 ? (
           tasks.map((task) => <TaskCard key={task.id} task={task} />)
         ) : (
-          <p className="text-sm text-muted-foreground p-4 text-center">No tasks</p>
+          <div className="flex h-full items-center justify-center rounded-md border-2 border-dashed border-border bg-background/50">
+            <p className="text-sm text-muted-foreground">No tasks in this column.</p>
+          </div>
         )}
       </div>
     </div>

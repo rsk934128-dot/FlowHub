@@ -31,7 +31,7 @@ export function TaskBoard() {
   const filteredTasks = tasks.filter(task => selectedPlatforms.includes(task.platform));
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="font-headline text-xl">Task Central</CardTitle>
         <div className="flex items-center gap-2">
@@ -64,7 +64,7 @@ export function TaskBoard() {
         </div>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid h-[600px] grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {taskStatuses.map((status) => (
             <TaskColumn
               key={status}
