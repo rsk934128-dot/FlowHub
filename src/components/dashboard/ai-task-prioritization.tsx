@@ -83,8 +83,8 @@ export function AiTaskPrioritization() {
               {prioritizedTasks.map((task, index) => (
                 <li key={task.id} className="flex items-center text-sm p-2 rounded-md bg-background">
                   <span className="text-muted-foreground mr-2 font-mono">#{index + 1}</span>
+                  {task.delay_risk ? <AlertTriangle className="h-4 w-4 text-destructive mr-2" /> : <CheckCircle className="h-4 w-4 text-green-500 mr-2" />}
                   <span className="flex-1 truncate">{task.title}</span>
-                  {task.delay_risk && <AlertTriangle className="h-4 w-4 text-destructive ml-2" />}
                 </li>
               ))}
             </ul>
