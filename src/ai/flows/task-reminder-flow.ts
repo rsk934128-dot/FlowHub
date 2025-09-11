@@ -69,19 +69,19 @@ const prompt = ai.definePrompt({
   tools: [sendSlackMessageTool],
   prompt: `You are an AI assistant for a project management tool. Your task is to check a list of tasks and determine if any reminders need to be sent via Slack.
 
-  A reminder should be sent for any task that is due within the next 24 hours from today, {{currentDate}}.
+  A reminder should be sent for any task that is due within the next 24 hours from today, which is ${new Date().toISOString().split('T')[0]}.
 
   - For each task that meets the criteria, generate a friendly but clear reminder message for the assignee.
   - If a task is "In Progress", the tone should be encouraging.
   - If a task is still "To Do", the tone should be slightly more urgent.
   - The assignee's name should be converted to a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
 
-  Here is the list of tasks:
+  Here is the list of tasks to evaluate:
   {{#each tasks}}
   - {{title}} (ID: {{id}}), assigned to {{assigneeName}}, status: {{status}}, due: {{deadline}}
   {{/each}}
 
-  Use the sendSlackMessageTool to send the reminders.
+  Based on the tasks that are due soon, construct a JSON object containing a list of reminders to be sent. Do not actually call the sendSlackMessageTool, just prepare the output.
   `,
 });
 
@@ -92,8 +92,6 @@ const taskReminderFlow = ai.defineFlow(
     outputSchema: TaskReminderOutputSchema,
   },
   async (input) => {
-    // In a real scenario, you would have a cron job or scheduled task that calls this flow.
-    // This flow would then check which tasks are due soon and send reminders.
     const today = new Date();
     const tomorrow = new Date(today);
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -102,27 +100,12 @@ const taskReminderFlow = ai.defineFlow(
         const deadline = new Date(task.deadline);
         return deadline > today && deadline <= tomorrow;
     });
-
+    
     if (tasksDueSoon.length === 0) {
         return { reminders: [] };
     }
-    
-    // The AI will generate the reminder messages based on the prompt instructions.
-    // For this simulation, we'll format them directly.
-    const reminders = tasksDueSoon.map(task => {
-        const assigneeHandle = '@' + task.assigneeName.toLowerCase().replace(' ', '.');
-        let message;
-        if (task.status === 'In Progress') {
-            message = `⏰ Keep up the great work! Quick reminder that your task "${task.title}" is due tomorrow.`;
-        } else {
-            message = `🔴 Gentle nudge! Your task "${task.title}" is due tomorrow. Please prioritize it.`;
-        }
-        return {
-            channel: assigneeHandle,
-            message: message,
-        };
-    });
 
-    return { reminders };
+    const response = await prompt({tasks: tasksDueSoon});
+    return response.output || {reminders: []};
   }
 );

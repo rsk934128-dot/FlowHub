@@ -3,8 +3,9 @@
 
 import { prioritizeTasks, PrioritizeTasksInput } from '@/ai/flows/ai-task-prioritization';
 import { getSmartAutomationSuggestions, SmartAutomationSuggestionsInput, SmartAutomationSuggestionsOutput } from '@/ai/flows/smart-automation-suggestions';
-import { getTaskReminders, type TaskReminderInput, type TaskReminderOutput } from '@/ai/flows/task-reminder-flow';
+import { getTaskReminders, type TaskReminderOutput } from '@/ai/flows/task-reminder-flow';
 import { tasks } from '@/lib/mock-data';
+import type { Task } from '@/lib/mock-data';
 
 // The full output schema is not defined in the provided file, so we'll define a placeholder here
 // based on the description "prioritized list of tasks with potential delay flags".
@@ -35,9 +36,11 @@ export async function getAutomationSuggestions(input: SmartAutomationSuggestions
   }
 }
 
+type TaskForReminder = Pick<Task, 'id' | 'title' | 'assignee' | 'deadline' | 'status'>;
+
 export async function sendTaskReminders(): Promise<TaskReminderOutput | { error: string }> {
   try {
-    const input: TaskReminderInput = {
+    const result = await getTaskReminders({
       tasks: tasks.map(t => ({
         id: t.id,
         title: t.title,
@@ -45,8 +48,7 @@ export async function sendTaskReminders(): Promise<TaskReminderOutput | { error:
         deadline: t.deadline,
         status: t.status,
       }))
-    };
-    const result = await getTaskReminders(input);
+    });
     return result;
   } catch (error) {
     console.error('Error sending task reminders:', error);
