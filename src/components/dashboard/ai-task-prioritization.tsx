@@ -24,7 +24,7 @@ export function AiTaskPrioritization() {
         .filter(t => t.status === 'To Do' || t.status === 'In Progress')
         .map(t => ({
             id: t.id,
-            name: t.title,
+            title: t.title,
             deadline: t.deadline,
             priority: t.priority,
             assignee: t.assignee.name,
@@ -63,7 +63,7 @@ export function AiTaskPrioritization() {
         <Wand2 className="h-4 w-4" />
         <AlertTitle>AI-Powered Prioritization</AlertTitle>
         <AlertDescription>
-          Let AI analyze deadlines, importance, and workload to suggest the optimal task order for your team.
+          Let AI analyze deadlines, priority, and workload to suggest the optimal task order for your team.
         </AlertDescription>
       </Alert>
       <Button onClick={handlePrioritize} disabled={isLoading} className="w-full bg-primary hover:bg-primary/90">

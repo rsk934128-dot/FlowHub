@@ -13,7 +13,7 @@ import {z} from 'genkit';
 
 const TaskSchema = z.object({
   id: z.string().describe('Unique identifier for the task.'),
-  name: z.string().describe('Name of the task.'),
+  title: z.string().describe('Name of the task.'),
   deadline: z.string().describe('Task deadline in ISO format (YYYY-MM-DD).'),
   priority: z
     .enum(['High', 'Medium', 'Low'])
@@ -62,7 +62,7 @@ Analyze the provided task list and team workload to determine the optimal order 
 
 Tasks:
 {{#each tasks}}
-- {{name}} (ID: {{id}}): Deadline on {{deadline}}, {{priority}} priority, assigned to {{assignee}}.
+- {{title}} (ID: {{id}}): Deadline on {{deadline}}, {{priority}} priority, assigned to {{assignee}}.
 {{/each}}
 
 Team Workload (number of tasks per person):
