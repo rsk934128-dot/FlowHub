@@ -76,10 +76,12 @@ const prompt = ai.definePrompt({
   1.  Group all due tasks by their assignee.
   2.  For each assignee, construct one single message.
   3.  Inside that message, group the tasks into sections based on their priority: "🔥 High Priority", "⚡ Medium Priority", and "💤 Low Priority".
-  4.  For each task, include its title and current status.
-  5.  The tone should be friendly but clear. For "In Progress" tasks, be encouraging. For "To Do" tasks, be slightly more urgent.
-  6.  Convert the assignee's name into a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
-  7.  Do not call the sendSlackMessageTool, just prepare the JSON output with the channel and the fully formatted message.
+  4.  For each task, include its title and a short, contextual phrase based on its current status.
+  5.  For "In Progress" tasks, be encouraging (e.g., "Keep up the great work!").
+  6.  For "To Do" tasks, be slightly more urgent (e.g., "This needs your attention.").
+  7.  The overall tone should be friendly but clear.
+  8.  Convert the assignee's name into a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
+  9.  Do not call the sendSlackMessageTool, just prepare the JSON output with the channel and the fully formatted message.
 
   Here is the list of tasks to evaluate:
   {{#each tasks}}
@@ -90,11 +92,11 @@ const prompt = ai.definePrompt({
   "Hi! Just a friendly reminder about your tasks due tomorrow:
 
   🔥 High Priority
-  - Finish the final report (Status: In Progress) - Keep up the great work!
-  - Fix login bug (Status: To Do) - This is a top priority, please take a look.
+  - Finish the final report (In Progress) - Keep up the great work!
+  - Fix login bug (To Do) - This is a top priority, please take a look.
 
   ⚡ Medium Priority
-  - Draft Q3 proposal (Status: To Do) - Let's get this started.
+  - Draft Q3 proposal (To Do) - Let's get this started.
 
   Have a productive day!"
   `,
