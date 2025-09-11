@@ -8,7 +8,6 @@ import { sendTaskReminders } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { ScrollArea } from '../ui/scroll-area';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 interface Reminder {
     channel: string;
@@ -39,8 +38,8 @@ export function TaskReminders() {
       toast({
           title: 'Reminder Check Complete!',
           description: result.reminders.length > 0
-            ? `${result.reminders.length} reminder(s) prepared.`
-            : 'No tasks are due soon.',
+            ? `AI has prepared ${result.reminders.length} reminder(s) to be sent.`
+            : 'No tasks are due within the next 24 hours.',
       });
     }
   };
@@ -81,7 +80,13 @@ export function TaskReminders() {
                 </ul>
           </ScrollArea>
            ) : (
-            <p className="text-sm text-muted-foreground text-center py-4">No reminders needed right now.</p>
+            <Alert>
+                <BellRing className="h-4 w-4" />
+                <AlertTitle>All caught up!</AlertTitle>
+                <AlertDescription>
+                    No reminders are needed right now.
+                </AlertDescription>
+            </Alert>
            )}
         </div>
       )}
