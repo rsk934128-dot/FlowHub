@@ -28,7 +28,7 @@ export async function getAutomationSuggestions(input: SmartAutomationSuggestions
   }
 }
 
-type TaskForReminder = Pick<Task, 'id' | 'title' | 'assignee' | 'deadline' | 'status'>;
+type TaskForReminder = Pick<Task, 'id' | 'title' | 'assignee' | 'deadline' | 'status' | 'priority'>;
 
 export async function sendTaskReminders(): Promise<TaskReminderOutput | { error: string }> {
   try {
@@ -39,6 +39,7 @@ export async function sendTaskReminders(): Promise<TaskReminderOutput | { error:
         assigneeName: t.assignee.name,
         deadline: t.deadline,
         status: t.status,
+        priority: t.priority
       }))
     });
     return result;

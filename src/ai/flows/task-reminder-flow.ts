@@ -17,6 +17,7 @@ const TaskSchema = z.object({
   assigneeName: z.string().describe('Name of the person the task is assigned to.'),
   deadline: z.string().describe('Task deadline in ISO format (YYYY-MM-DD).'),
   status: z.string().describe('Current status of the task (e.g., "To Do", "In Progress").'),
+  priority: z.enum(['High', 'Medium', 'Low']).describe('Priority of the task.'),
 });
 
 const TaskReminderInputSchema = z.object({
@@ -72,16 +73,17 @@ const prompt = ai.definePrompt({
   A reminder should be sent for any task that is due within the next 24 hours from today, which is ${new Date().toISOString().split('T')[0]}.
 
   - For each task that meets the criteria, generate a friendly but clear reminder message for the assignee.
+  - Group the reminders by assignee, and within each assignee's message, group the tasks by priority (High, Medium, Low).
   - If a task is "In Progress", the tone should be encouraging.
   - If a task is still "To Do", the tone should be slightly more urgent.
   - The assignee's name should be converted to a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
 
   Here is the list of tasks to evaluate:
   {{#each tasks}}
-  - {{title}} (ID: {{id}}), assigned to {{assigneeName}}, status: {{status}}, due: {{deadline}}
+  - {{title}} (ID: {{id}}), assigned to {{assigneeName}}, status: {{status}}, due: {{deadline}}, priority: {{priority}}
   {{/each}}
 
-  Based on the tasks that are due soon, construct a JSON object containing a list of reminders to be sent. Do not actually call the sendSlackMessageTool, just prepare the output.
+  Based on the tasks that are due soon, construct a JSON object containing a list of reminders to be sent. Do not actually call the sendSlackMessageTool, just prepare the output. Each reminder should be a single message per user, with tasks grouped by priority.
   `,
 });
 
