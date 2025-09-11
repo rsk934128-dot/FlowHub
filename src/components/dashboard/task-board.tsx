@@ -1,4 +1,7 @@
-import { tasks, taskStatuses } from '@/lib/mock-data';
+'use client';
+
+import { useState } from 'react';
+import { tasks, taskStatuses, type TaskPlatform } from '@/lib/mock-data';
 import { TaskColumn } from './task-column';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
@@ -12,7 +15,21 @@ import {
     DropdownMenuTrigger,
   } from "@/components/ui/dropdown-menu"
 
+const platforms: TaskPlatform[] = ['Jira', 'Trello', 'Slack', 'Google Workspace'];
+
 export function TaskBoard() {
+  const [selectedPlatforms, setSelectedPlatforms] = useState<TaskPlatform[]>(platforms);
+
+  const handlePlatformToggle = (platform: TaskPlatform) => {
+    setSelectedPlatforms(prev => 
+      prev.includes(platform) 
+        ? prev.filter(p => p !== platform)
+        : [...prev, platform]
+    );
+  };
+
+  const filteredTasks = tasks.filter(task => selectedPlatforms.includes(task.platform));
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -28,10 +45,15 @@ export function TaskBoard() {
                 <DropdownMenuContent align="end">
                     <DropdownMenuLabel>Filter by Platform</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuCheckboxItem checked>Jira</DropdownMenuCheckboxItem>
-                    <DropdownMenuCheckboxItem checked>Trello</DropdownMenuCheckboxItem>
-                    <DropdownMenuCheckboxItem>Slack</DropdownMenuCheckboxItem>
-                    <DropdownMenuCheckboxItem>Google Workspace</DropdownMenuCheckboxItem>
+                    {platforms.map(platform => (
+                         <DropdownMenuCheckboxItem
+                            key={platform}
+                            checked={selectedPlatforms.includes(platform)}
+                            onCheckedChange={() => handlePlatformToggle(platform)}
+                         >
+                            {platform}
+                        </DropdownMenuCheckboxItem>
+                    ))}
                 </DropdownMenuContent>
             </DropdownMenu>
 
@@ -47,7 +69,7 @@ export function TaskBoard() {
             <TaskColumn
               key={status}
               status={status}
-              tasks={tasks.filter((task) => task.status === status)}
+              tasks={filteredTasks.filter((task) => task.status === status)}
             />
           ))}
         </div>
