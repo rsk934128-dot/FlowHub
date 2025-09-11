@@ -4,6 +4,7 @@
 import { prioritizeTasks, PrioritizeTasksInput, PrioritizeTasksOutput } from '@/ai/flows/ai-task-prioritization';
 import { getSmartAutomationSuggestions, SmartAutomationSuggestionsInput, SmartAutomationSuggestionsOutput } from '@/ai/flows/smart-automation-suggestions';
 import { getTaskReminders, type TaskReminderOutput } from '@/ai/flows/task-reminder-flow';
+import { generateTaskSummary, GenerateTaskSummaryInput, GenerateTaskSummaryOutput } from '@/ai/flows/generate-task-summary';
 import { tasks } from '@/lib/mock-data';
 import type { Task } from '@/lib/mock-data';
 
@@ -47,4 +48,25 @@ export async function sendTaskReminders(): Promise<TaskReminderOutput | { error:
     console.error('Error sending task reminders:', error);
     return { error: 'Failed to get task reminders. Please try again.' };
   }
+}
+
+
+export async function getTaskSummary(): Promise<GenerateTaskSummaryOutput | { error: string }> {
+    try {
+        const result = await generateTaskSummary({
+            tasks: tasks.map(t => ({
+                id: t.id,
+                title: t.title,
+                assigneeName: t.assignee.name,
+                deadline: t.deadline,
+                status: t.status,
+                priority: t.priority,
+                platform: t.platform
+            }))
+        });
+        return result;
+    } catch (error) {
+        console.error('Error generating task summary:', error);
+        return { error: 'Failed to generate task summary. Please try again.' };
+    }
 }

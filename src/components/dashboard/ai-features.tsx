@@ -4,6 +4,7 @@ import { SmartAutomationSuggestions } from "./smart-automation-suggestions"
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card"
 import { Bot } from "lucide-react"
 import { TaskReminders } from "./task-reminders"
+import { TaskSummary } from "./task-summary"
 
 export function AiFeatures() {
   return (
@@ -16,10 +17,11 @@ export function AiFeatures() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="prioritize">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="prioritize">Task Prioritization</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="prioritize">Prioritization</TabsTrigger>
             <TabsTrigger value="automate">Automations</TabsTrigger>
             <TabsTrigger value="reminders">Reminders</TabsTrigger>
+            <TabsTrigger value="summary">Summary</TabsTrigger>
           </TabsList>
           <TabsContent value="prioritize" className="pt-4">
             <AiTaskPrioritization />
@@ -29,6 +31,9 @@ export function AiFeatures() {
           </TabsContent>
           <TabsContent value="reminders" className="pt-4">
             <TaskReminders />
+          </TabsContent>
+          <TabsContent value="summary" className="pt-4">
+            <TaskSummary />
           </TabsContent>
         </Tabs>
       </CardContent>
