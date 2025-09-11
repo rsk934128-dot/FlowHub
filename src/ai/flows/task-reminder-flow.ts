@@ -73,15 +73,16 @@ const prompt = ai.definePrompt({
   Your goal is to create a single, well-formatted reminder message for each assignee who has tasks due soon.
 
   Instructions:
-  1.  Group all due tasks by their assignee.
-  2.  For each assignee, construct one single message.
-  3.  Inside that message, group the tasks into sections based on their priority: "🔥 High Priority", "⚡ Medium Priority", and "💤 Low Priority".
-  4.  For each task, include its title and a short, contextual phrase based on its current status.
-  5.  For "In Progress" tasks, be encouraging (e.g., "Keep up the great work!").
-  6.  For "To Do" tasks, be slightly more urgent (e.g., "This needs your attention.").
-  7.  The overall tone should be friendly but clear.
-  8.  Convert the assignee's name into a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
-  9.  Do not call the sendSlackMessageTool, just prepare the JSON output with the channel and the fully formatted message.
+  1.  Ignore any tasks with the status 'Backlog'.
+  2.  Group all other due tasks by their assignee.
+  3.  For each assignee, construct one single message.
+  4.  Inside that message, group the tasks into sections based on their priority: "🔥 High Priority", "⚡ Medium Priority", and "💤 Low Priority".
+  5.  For each task, include its title and a short, contextual phrase based on its current status.
+  6.  For "In Progress" tasks, be encouraging (e.g., "Keep up the great work!").
+  7.  For "To Do" tasks, be slightly more urgent (e.g., "This needs your attention.").
+  8.  The overall tone should be friendly but clear.
+  9.  Convert the assignee's name into a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
+  10. Do not call the sendSlackMessageTool, just prepare the JSON output with the channel and the fully formatted message.
 
   Here is the list of tasks to evaluate:
   {{#each tasks}}
@@ -114,6 +115,9 @@ const taskReminderFlow = ai.defineFlow(
     tomorrow.setDate(tomorrow.getDate() + 1);
 
     const tasksDueSoon = input.tasks.filter(task => {
+        if (task.status === 'Backlog') {
+            return false;
+        }
         const deadline = new Date(task.deadline);
         return deadline > today && deadline <= tomorrow;
     });
