@@ -1,3 +1,5 @@
+'use client';
+
 import { Bell, Moon, Search, Sun, User } from 'lucide-react';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
@@ -53,10 +55,35 @@ export function Header() {
           </div>
         </form>
         <ThemeToggle />
-        <Button variant="ghost" size="icon" className="rounded-full">
-          <Bell className="h-5 w-5" />
-          <span className="sr-only">Toggle notifications</span>
-        </Button>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                    <Bell className="h-5 w-5" />
+                    <span className="sr-only">Toggle notifications</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80">
+                <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="flex-col items-start gap-1">
+                    <p className="font-medium">AI Task Prioritization Complete</p>
+                    <p className="text-xs text-muted-foreground">Your tasks have been re-ordered based on AI analysis.</p>
+                </DropdownMenuItem>
+                <DropdownMenuItem className="flex-col items-start gap-1">
+                    <p className="font-medium">New Automation Suggestion</p>
+                    <p className="text-xs text-muted-foreground">AI found a new way to automate your weekly reports.</p>
+                </DropdownMenuItem>
+                 <DropdownMenuItem className="flex-col items-start gap-1">
+                    <p className="font-medium">Reminder Sent</p>
+                    <p className="text-xs text-muted-foreground">A reminder for 'Fix API Caching' was sent to Sam Wilson.</p>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="justify-center text-sm text-primary">
+                    View all notifications
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
