@@ -1,4 +1,4 @@
-import { Bell, Search, User } from 'lucide-react';
+import { Bell, Moon, Search, Sun, User } from 'lucide-react';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,24 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { users } from '@/lib/mock-data';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useTheme } from 'next-themes';
+
+function ThemeToggle() {
+    const { setTheme, theme } = useTheme();
+  
+    return (
+        <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        >
+            <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Toggle theme</span>
+        </Button>
+    )
+}
+
 
 export function Header() {
     const currentUser = users[0];
@@ -23,7 +41,7 @@ export function Header() {
           FlowHub
         </h1>
       </div>
-      <div className="flex w-full max-w-sm items-center gap-4 md:w-auto">
+      <div className="flex w-full max-w-sm items-center gap-2 md:w-auto">
         <form className="w-full">
           <div className="relative">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -34,6 +52,7 @@ export function Header() {
             />
           </div>
         </form>
+        <ThemeToggle />
         <Button variant="ghost" size="icon" className="rounded-full">
           <Bell className="h-5 w-5" />
           <span className="sr-only">Toggle notifications</span>
