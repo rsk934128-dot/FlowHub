@@ -19,7 +19,7 @@ const TaskSchema = z.object({
   status: z.string().describe('Current status of the task (e.g., "To Do", "In Progress").'),
 });
 
-export const TaskReminderInputSchema = z.object({
+const TaskReminderInputSchema = z.object({
   tasks: z.array(TaskSchema).describe('A list of all tasks to check for reminders.'),
 });
 export type TaskReminderInput = z.infer<typeof TaskReminderInputSchema>;
@@ -29,7 +29,7 @@ const ReminderMessageSchema = z.object({
   message: z.string().describe('The reminder message content.'),
 });
 
-export const TaskReminderOutputSchema = z.object({
+const TaskReminderOutputSchema = z.object({
   reminders: z.array(ReminderMessageSchema).describe('A list of reminder messages to be sent.'),
 });
 export type TaskReminderOutput = z.infer<typeof TaskReminderOutputSchema>;
