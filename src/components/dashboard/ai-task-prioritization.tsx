@@ -26,7 +26,7 @@ export function AiTaskPrioritization() {
             id: t.id,
             name: t.title,
             deadline: t.deadline,
-            importance: t.priority,
+            priority: t.priority,
             assignee: t.assignee.name,
         }));
 

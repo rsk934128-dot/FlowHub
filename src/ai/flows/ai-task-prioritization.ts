@@ -15,9 +15,9 @@ const TaskSchema = z.object({
   id: z.string().describe('Unique identifier for the task.'),
   name: z.string().describe('Name of the task.'),
   deadline: z.string().describe('Task deadline in ISO format (YYYY-MM-DD).'),
-  importance: z
+  priority: z
     .enum(['High', 'Medium', 'Low'])
-    .describe('Importance level of the task.'),
+    .describe('Priority level of the task.'),
   assignee: z.string().describe('The person the task is assigned to'),
 });
 
@@ -56,13 +56,13 @@ const prompt = ai.definePrompt({
   name: 'prioritizeTasksPrompt',
   input: {schema: PrioritizeTasksInputSchema},
   output: {schema: PrioritizeTasksOutputSchema},
-  prompt: `You are an expert project manager. Your role is to prioritize tasks based on their deadline, importance, and the current workload of the team members assigned to them.
+  prompt: `You are an expert project manager. Your role is to prioritize tasks based on their deadline, priority, and the current workload of the team members assigned to them.
 
 Analyze the provided task list and team workload to determine the optimal order for completing the tasks.
 
 Tasks:
 {{#each tasks}}
-- {{name}} (ID: {{id}}): Deadline on {{deadline}}, {{importance}} importance, assigned to {{assignee}}.
+- {{name}} (ID: {{id}}): Deadline on {{deadline}}, {{priority}} priority, assigned to {{assignee}}.
 {{/each}}
 
 Team Workload (number of tasks per person):
