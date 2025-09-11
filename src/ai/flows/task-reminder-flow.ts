@@ -68,22 +68,35 @@ const prompt = ai.definePrompt({
   input: {schema: TaskReminderInputSchema},
   output: {schema: TaskReminderOutputSchema},
   tools: [sendSlackMessageTool],
-  prompt: `You are an AI assistant for a project management tool. Your task is to check a list of tasks and determine if any reminders need to be sent via Slack.
+  prompt: `You are an AI assistant for a project management tool. Your task is to check a list of tasks and generate reminder messages to be sent via Slack for tasks due within 24 hours. Today's date is ${new Date().toISOString().split('T')[0]}.
 
-  A reminder should be sent for any task that is due within the next 24 hours from today, which is ${new Date().toISOString().split('T')[0]}.
+  Your goal is to create a single, well-formatted reminder message for each assignee who has tasks due soon.
 
-  - For each task that meets the criteria, generate a friendly but clear reminder message for the assignee.
-  - Group the reminders by assignee, and within each assignee's message, group the tasks by priority (High, Medium, Low).
-  - If a task is "In Progress", the tone should be encouraging.
-  - If a task is still "To Do", the tone should be slightly more urgent.
-  - The assignee's name should be converted to a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
+  Instructions:
+  1.  Group all due tasks by their assignee.
+  2.  For each assignee, construct one single message.
+  3.  Inside that message, group the tasks into sections based on their priority: "🔥 High Priority", "⚡ Medium Priority", and "💤 Low Priority".
+  4.  For each task, include its title and current status.
+  5.  The tone should be friendly but clear. For "In Progress" tasks, be encouraging. For "To Do" tasks, be slightly more urgent.
+  6.  Convert the assignee's name into a Slack user handle (e.g., 'Alex Johnson' becomes '@alex.johnson'). Assume a 'firstname.lastname' format.
+  7.  Do not call the sendSlackMessageTool, just prepare the JSON output with the channel and the fully formatted message.
 
   Here is the list of tasks to evaluate:
   {{#each tasks}}
   - {{title}} (ID: {{id}}), assigned to {{assigneeName}}, status: {{status}}, due: {{deadline}}, priority: {{priority}}
   {{/each}}
 
-  Based on the tasks that are due soon, construct a JSON object containing a list of reminders to be sent. Do not actually call the sendSlackMessageTool, just prepare the output. Each reminder should be a single message per user, with tasks grouped by priority.
+  Example of a final message for an assignee:
+  "Hi! Just a friendly reminder about your tasks due tomorrow:
+
+  🔥 High Priority
+  - Finish the final report (Status: In Progress) - Keep up the great work!
+  - Fix login bug (Status: To Do) - This is a top priority, please take a look.
+
+  ⚡ Medium Priority
+  - Draft Q3 proposal (Status: To Do) - Let's get this started.
+
+  Have a productive day!"
   `,
 });
 
