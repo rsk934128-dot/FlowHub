@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Bot,
   BarChart3,
@@ -5,6 +7,8 @@ import {
   LifeBuoy,
   Settings,
 } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import {
   SidebarHeader,
@@ -37,45 +41,39 @@ const CubeIcon = () => (
 
 
 export function SidebarNav() {
+  const pathname = usePathname();
   const currentUser = users[0];
+
+  const menuItems = [
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, tooltip: 'Dashboard' },
+    { href: '/dashboard/reports', label: 'Reports', icon: BarChart3, tooltip: 'Reports' },
+    { href: '/dashboard/automations', label: 'Automations', icon: Bot, tooltip: 'Automations' },
+    { href: '/dashboard/settings', label: 'Settings', icon: Settings, tooltip: 'Settings' },
+  ];
 
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-primary">
                 <CubeIcon />
             </div>
             <span className="text-lg font-headline font-semibold">FlowHub</span>
-        </div>
+        </Link>
       </SidebarHeader>
 
       <SidebarContent className="p-2">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton isActive tooltip="Dashboard">
-              <LayoutDashboard />
-              Dashboard
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Reports">
-              <BarChart3 />
-              Reports
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Automations">
-              <Bot />
-              Automations
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Settings">
-              <Settings />
-              Settings
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton asChild isActive={pathname.startsWith(item.href)} tooltip={item.tooltip}>
+                    <Link href={item.href}>
+                        <item.icon />
+                        {item.label}
+                    </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
         </SidebarMenu>
       </SidebarContent>
 
