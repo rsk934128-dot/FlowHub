@@ -17,12 +17,12 @@ export function TaskColumn({ status, tasks }: TaskColumnProps) {
           {tasks.length}
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-3">
+      <div className="flex flex-1 flex-col gap-3 overflow-y-auto pr-1">
         {tasks.length > 0 ? (
           tasks.map((task) => <TaskCard key={task.id} task={task} />)
         ) : (
           <div className="flex h-full items-center justify-center rounded-md border-2 border-dashed border-border bg-background/50">
-            <p className="text-sm text-muted-foreground">No tasks in this column.</p>
+            <p className="text-sm text-muted-foreground">No tasks here.</p>
           </div>
         )}
       </div>
