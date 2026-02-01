@@ -3,6 +3,10 @@
 **All-in-One Task & Project Management Dashboard**  
 Centralize your tasks from multiple platforms, automate repetitive workflows, and boost team productivity with AI assistance.
 
+<p align="center">
+  <img alt="FlowHub - Task Management Dashboard" src="https://picsum.photos/seed/flowhub-dashboard/1200/627" data-ai-hint="dashboard interface" />
+</p>
+
 ---
 
 ## 📌 Table of Contents
