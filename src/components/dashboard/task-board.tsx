@@ -16,6 +16,7 @@ import {
   } from "@/components/ui/dropdown-menu"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '../ui/dialog';
 import { AddTaskForm } from './add-task-form';
+import { useToast } from '@/hooks/use-toast';
 
 const platforms: TaskPlatform[] = ['Jira', 'Trello', 'Slack', 'Google Workspace'];
 
@@ -23,6 +24,7 @@ export function TaskBoard() {
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [selectedPlatforms, setSelectedPlatforms] = useState<TaskPlatform[]>(platforms);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { toast } = useToast();
 
   const handlePlatformToggle = (platform: TaskPlatform) => {
     setSelectedPlatforms(prev => 
@@ -35,6 +37,10 @@ export function TaskBoard() {
   const handleTaskAdd = (newTask: Task) => {
     setTasks(prevTasks => [newTask, ...prevTasks]);
     setIsDialogOpen(false);
+    toast({
+        title: "Task Created!",
+        description: `"${newTask.title}" has been successfully added to your board.`,
+    })
   }
 
   const filteredTasks = tasks.filter(task => selectedPlatforms.includes(task.platform));
